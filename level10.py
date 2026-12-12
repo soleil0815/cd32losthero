@@ -11,7 +11,7 @@ Stein", "mehr suchen", "Gegenstaende, die man an anderer Stelle braucht", "keine
   Spiegelkammer (Osten): die Strahlquelle ist dunkel - erst mit dem cyan Stein leuchtet sie. Drei Spiegel (mit Feuer
      drehen) lenken den Strahl ins Schloss an der Decke. Dahinter Kettenblitz und der gruene Runenstein, ein Loch
      fuehrt hinunter in den Gang zurueck zur Halle.
-  Loesung: Tal-Loesung.txt.
+ 
 """
 import numpy as np
 from tiles2 import *

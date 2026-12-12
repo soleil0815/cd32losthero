@@ -16,7 +16,7 @@ Mitte, drei Fluegel, drei Panzertore hintereinander vor dem Endboss - jeder Flue
      Kuehlmittel, Rollgang unter dem Stampfer, Stachelgrube mit Hakenringen. Am Ende der Knoten: Tor III. Die Wand
      erlischt dort, zurueck geht es in Ruhe.
   Dahinter: Vorraum (Geblaese, Barriere) und Arena - der Endboss, der Riesenroboter aus dem Intro.
-Raetsel (PUZ) wie im Tal. Loesung: Tal-Loesung.txt.
+Raetsel (PUZ) wie im Tal.
 """
 import numpy as np
 from tiles2 import *

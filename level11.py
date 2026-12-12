@@ -15,7 +15,7 @@ Abwechslung, eine gute Mischung aus Raetsel und Action"). Verschachtelt wie das 
   D Stampferhalle (unten): Stampfer, Panzerschott im Takt, broeckelnde Bruecke - am Ende das grosse Panzertor.
   G Kuehlwerk (hinter dem Tor): Waechter, das Becken - von links zu (0.166a: Kiste raus), von rechts per Hebel ab.
   H Vorraum (Geblaese, Barriere) und Arena: der Vorboss NEXUS HEART.
-Raetsel (PUZ) wie im Tal: (Art, Spalte, Zeile, Gruppe, a, b). Loesung: Tal-Loesung.txt.
+Raetsel (PUZ) wie im Tal: (Art, Spalte, Zeile, Gruppe, a, b).
 """
 import numpy as np
 from tiles2 import *

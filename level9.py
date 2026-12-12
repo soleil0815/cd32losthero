@@ -12,7 +12,7 @@ auseinander", "die Luke darf nicht aufgehen, solange die Knoten fehlen"). Ohne W
   Hebel in der Halle: erst wenn alle drei Knoten leuchten, oeffnet er die Bodenluke ("NEED NODES").
   Suedhoehle (unter der Luke): Haken, Stachelgrube mit Ringen, dahinter der gruene Runenstein, ein Schacht mit
      Plattformen fuehrt durch ein Gitter zurueck in die Halle.
-  Nach jedem Runenstein kommen Flieger (gen.py: Hinterhalt am Stein). Loesung: Tal-Loesung.txt.
+  Nach jedem Runenstein kommen Flieger (gen.py: Hinterhalt am Stein).
 Raetsel (PUZ): (Art, Spalte, Zeile, Gruppe, a, b) - siehe gen.py / tal.s.
 """
 import numpy as np
