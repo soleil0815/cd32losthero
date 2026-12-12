@@ -41,7 +41,9 @@ an army of machines, and the colony falls before the sun rises. One hero is left
 | `TheLostHero-1.0-CD32.zip` | **The full game**: CD image (ISO, CUE and audio tracks) to burn or to use in an emulator, with a short burning guide (`BURNING.txt`). |
 | `TheLostHero-1.0-HD.zip` | Ready-installed hard disk version for the A1200: copy the folder to your hard disk and double-click the icon. **No music**, only sound effects and ambient sounds. |
 
-The soundtrack (MP3 with cover art) and the game manual will follow on the release page.
+**Game manual:** [docs/TheLostHero-Manual.pdf](docs/TheLostHero-Manual.pdf) (English, 11 pages).
+
+The soundtrack (MP3 with cover art) will follow on the release page.
 
 ## Requirements
 
