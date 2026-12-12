@@ -1,0 +1,3 @@
+Poppins Bold - Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+Licensed under the SIL Open Font License, Version 1.1 - https://openfontlicense.org
+Used in The Lost Hero for the level transition and the HELFI.SPACE presents card (rendered to bitmaps at build time).

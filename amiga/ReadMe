@@ -1,0 +1,310 @@
+THE LOST HERO
+=============
+A tribute to a legendary game from days gone by.
+Game design: Soleil0815 - https://helfi.space
+Artwork: Soleil0815 with Google Gemini
+Music: Soleil0815 (made with Google Gemini)
+Code and pixel conversion: Claude
+
+SYSTEM
+  Amiga CD32, or Amiga 1200 / 4000 (AGA, 68020 or better) with a CD-ROM drive,
+  2 MB Chip RAM,
+  Kickstart 3.0 or newer. The music plays from the CD (audio tracks).
+  Without the CD in a drive the game still runs - with sound effects and the
+  sounds of each place, but no music.
+
+START ON THE CD32
+  Insert the CD and switch on - the game starts by itself. Use a CD32 pad.
+  High scores are kept in the CD32's built-in memory.
+
+START ON AN AMIGA 1200 WITH CD-ROM
+  Insert the CD, open it on the Workbench and double-click "LostHero".
+  The music plays from the CD drive (it needs its audio output connected).
+  The game needs almost all of the 2 MB Chip RAM. "LostHero" closes the
+  Workbench and frees memory before it loads the game (LostHero.bin) and
+  opens it again afterwards. If there is still not enough memory, a window
+  says so - then start without startup-sequence or add Fast RAM.
+
+INSTALL ON HARD DISK (A1200)
+  Copy the whole CD (or the HD archive) into a drawer, for example
+  Work:Games/TheLostHero, and start "LostHero" from there. About 3 MB are
+  needed. Loading is faster from hard disk; with the game CD in the CD-ROM
+  drive you still get the music, without it only effects and sounds.
+
+FAST RAM (OPTIONAL)
+  A standard A1200 needs nothing more. If your Amiga has Fast RAM (accelerator
+  or memory card), the game keeps every file it has loaded there: loading it
+  again (after Game Over, Continue, the intro) needs no drive access.
+
+BURNING THE CD
+  The game comes as a CD image: TheLostHero.cue with TheLostHero-01.iso
+  (data) and TheLostHero-02.bin ... -27.bin (music). Keep all files in one
+  folder and open the .cue file in your burning program - not the .iso
+  alone, or the music is missing.
+  - Use an 80-minute CD-R (the disc holds about 76 minutes).
+  - Burn "Disc at Once" (DAO / SAO), at a low speed (8x to 16x) - old CD
+    drives read slow burns much better.
+  - Programs that read .cue files: ImgBurn (Windows), cdrdao or Brasero
+    (Linux), Burn or "cdrdao" via Homebrew (Mac).
+  A1200 / A4000 with CD-ROM: the burned CD works as it is (see below).
+  Amiga CD32: a CD32 only starts discs that carry the CD32 boot file
+  (CD32.TM). It is not part of this release - see the notes that come with
+  the download.
+
+PLAYING IN AN EMULATOR
+  Most people play on an emulator today. You need your own Kickstart ROMs
+  (for example from Amiga Forever) - they are not included.
+  FS-UAE (recommended)
+    Amiga model ........ CD32 (needs the CD32 Kickstart and extended ROM)
+                         or A1200 with the CD image as CD-ROM drive
+    CD-ROM drive 0 ..... TheLostHero.cue (choose the .cue, not the .iso -
+                         only then the music plays)
+    Joystick port 1 .... your gamepad, mode "CD32 Gamepad"
+    Accuracy ........... leave on the default (cycle exact is fine, a fast
+                         computer is enough)
+    Video sync ......... the game runs at 50 frames per second. On a 60 Hz
+                         screen turn vsync OFF (the speed stays right, the
+                         picture judders very slightly). On a screen that
+                         can do 50 or 100 Hz, set it to that and turn vsync
+                         ON - then everything scrolls perfectly smooth.
+    Example (save as TheLostHero.fs-uae):
+      [fs-uae]
+      amiga_model = CD32
+      cdrom_drive_0 = TheLostHero.cue
+      joystick_port_1_mode = cd32 gamepad
+  WinUAE / Amiberry: the same settings - model CD32 (or A1200 with 68020
+  and 2 MB Chip RAM), the .cue file as CD, a CD32 pad in port 1. On the
+  A1200 model start "LostHero" from the CD on the Workbench, or install the
+  HD archive to a hard disk folder and keep the CD image in the drive for
+  the music.
+  High scores: on the CD32 model they live in the emulated CD32 memory
+  (FS-UAE keeps it between runs), on the A1200 in "hiscore.dat" next to
+  the game.
+
+CONTROLS
+  THE GAME NEEDS A CD32 PAD (or a modern gamepad set up as a CD32 pad in the
+  emulator). Every ability has its own button. Without a CD32 pad the title
+  menu shows NEED CD32 PAD and the game does not start.
+  CD32 pad
+    Left/Right   run (fly)
+    Up           jump (press again in the air: double jump)
+    Down         duck; tap twice: roll ball (Up or jump to stand up)
+    Red          shoot (hold for rapid fire)
+    Blue         Aegis skin: 3 seconds untouchable - your emergency rescue
+                 when things get tight! The shield next to the bolt in the
+                 status bar refills only with energy cells (enemies and
+                 crates drop them). Walk through a laser fence with it -
+                 you glow like an X-ray. In flight: charge the beam.
+    Yellow       smart bomb (up to 9, shown as bomb x number in the status
+                 bar)
+    Green        chain lightning: jumps to up to 3 enemies nearby that you
+                 can see (armoured ones only take half, bosses shrug it
+                 off, walls stop it). The bolt in the status bar fills up
+                 while it recharges (about 20 seconds). With nobody near,
+                 the bolt flashes forward. In flight: pod front / rear.
+    R            air dash
+    L            grappling hook (you hang on the rope and swing: left/right
+                 to swing, Down lets out rope, jump to let go)
+    Play         pause (Play or fire goes on)
+  Keyboard
+    P            pause
+    Esc          pause and ask "QUIT?" - left/right picks NO or YES (NO is
+                 preselected), fire confirms. YES goes back to the title.
+    S            music on / off
+  Flight stages  the glider starts with its basic gun (your run weapon waits
+                 for you on foot). Hold fire for auto fire. Hold Blue to
+                 charge: a plasma ball swells at the nose. Release and it
+                 flies off - the longer you charged, the bigger it gets and
+                 the more enemies it smashes through. A whole wave shot down
+                 = capsule. After you lose a ship, a capsule carrier soon
+                 brings back what you lost - there is one before each boss
+                 too. In the ore belt, rubble trickles from the rock before
+                 a narrow pass.
+                 The O capsule gives the pod, more upgrade it (2: fires along,
+                 3: twin shot). Green: pod front / rear.
+  H capsule      energy shield for 10 seconds (no damage from enemies and shots).
+                 On foot shields lie just before the dangerous places (an
+                 ambush, the boss) - use them there.
+  Sound          the music comes from the CD (S: music on / off - with the
+                 music off you hear the sounds of the place). An alarm warns
+                 you when a boss is near and sounds now and then in the
+                 fight.
+  Left mouse button (hold 2 s)  quit to Workbench
+
+ABILITIES
+  You find them as glowing capsules, right before you need them, and you
+  keep them. A panel tells you what each one does and which button to use.
+  Every section brings one new ability:
+  1-1 air dash, 1-2 chain lightning, 2-1 roll ball, 2-2 grappling hook,
+  3-1 Aegis skin - 3-2 needs them all, often two at once.
+  Weapons come the same way: the spread gun from the start, the rebound
+  gun from 1-2, the laser from 2-1, missiles from 3-1, the wave gun in 3-2.
+  You start with one smart bomb - more are found later.
+  A P capsule makes your current weapon stronger (it never swaps you back
+  to the basic gun); a new weapon keeps your level, and every special weapon
+  is at least as strong as the basic gun on the same level. Losing a life
+  costs one weapon level, never the weapon. Satellites fire simple shots
+  with every weapon and stay quiet while you charge in flight. Smart bombs only hit what they can see - not through walls.
+  Glowing membranes break only when you dash into them, low gaps let only
+  the ball through, laser fences let you pass only with the Aegis skin.
+  You cannot reach a boss without the abilities of his stage.
+
+STAGES AND SECTIONS
+  Stages 1-3 have two sections each (1-1, 1-2 ...). In the first section
+  you explore and look for the exit - a lift at the end of the way. Walk
+  up to it and the hero steps in by himself; the door slams shut and the
+  lift takes you down to the next section.
+  The second section brings new dangers and ends with the boss:
+  1-2 THE DEPTHS: pools of acid in the floor - jump across.
+  2-2 SMELTER CORE: pools of molten metal, and the fire wall chases you -
+  get up high (grapple, a shaft) and let it pass below you.
+  3-2 FLOODED VAULT: power cables run into the water pools - the water is
+  live. Shoot the junction box: power off, water safe, a reward below.
+  A warning sign stands before the first pool.
+
+TIPS
+  Shoot crates and crystal walls - many hide extras and secret rooms.
+  Secrets pay off: every secret room holds an extra life and makes your
+  energy last longer for good (ENERGY UP!, up to three rooms).
+  Data tablets on the way tell the story and hint where to go - walk over
+  one to read it (fire goes on).
+  Levers switch fire off for good - they open the way or guard a reward.
+  At the end of each section a panel in the middle of the screen shows
+  what you found: SECRETS found/total and ITEMS (ability capsules).
+  Press fire to go on. Missed a capsule? You
+  will find a spare one in the next section, before you need it.
+  Every 100 crystals give an extra life, three quarters of a stage one
+  more, all of them another.
+  From stage 2 on the suit's navigation is down (NAV DOWN!): no more
+  signposts. Wander around for a while without finding anything new and
+  the status bar shows the way (>> GO >>, GO UP! ...).
+  In flight, capsule carriers and formations bring pod, satellites, weapons.
+  Bosses have a fixed pattern of attacks, always in the same order.
+  Each attack is announced (flash or wind-up, a sound, and the status bar
+  says what to do: MOVE AWAY!, JUMP!, FIND GAP!) and has one answer. Red
+  markers on the floor show where fire is about to roll, cracks and dust
+  show where rocks will fall. The giant of stage 2 sends a rocket after a
+  hero who waits on a ledge for too long. After
+  each attack the boss stands still for 3 seconds with a glowing weak spot
+  (HIT CORE!) - only then do hits count; the armour only sparks (ARMORED!).
+  A few rounds of the pattern finish him. Touching him always hurts.
+  The bar in the status bar shows his energy. Hits on the open weak spot
+  now and then drop a bomb (when you have none) or a heart.
+  Every boss has a weak point for one weapon - it takes double damage:
+  scorpion: rebound, colossus: wave gun, eel, ore eater and giant robot:
+  laser, Nexus Heart: missiles, the Leviathan: the charged beam. If you
+  don't carry that weapon, the boss drops its capsule in front of you
+  the first time his energy falls to 60 % (NORMAL only - on HARD you
+  have to bring the right weapon yourself).
+  A shield capsule lies just before the arena, and a continue starts you
+  right in front of it. Dash through him to change sides - the dash makes you
+  untouchable for a moment. The scorpion and the smelter colossus jump
+  (GO UNDER!) - run underneath them to the other side; they do it when you
+  are cornered. The robo-eel turns to face you, and its lunge stops short
+  of the wall.
+  Armoured crawlers carry a steel plate in front: shots bounce off with a
+  ping. Many hits break the plate - then the crawler glows red with rage
+  and gets faster. Or jump over it and hit it from behind.
+  Foundry and lab enemies always warn you before they attack: the slag
+  crawler glows before it spits embers, the hammer guard raises his
+  hammer (jump the spark wave), the spark drone's torch hisses before the
+  sparks rain down, the tank mutant crouches before it leaps, the lab
+  robot stops and aims before it shoots, and when the scanner drone's red
+  beam has you, it stops - half a second later lightning strikes there.
+  The beam itself does not hurt, and it goes out every few seconds. The
+  drones sweep back and forth - wait for a gap. Scanners ignore small
+  objects: roll through as the ball (the first drone in 3-1 is a practice
+  drone that only sounds an alarm). The lab guards are walking robots.
+  Glowing crucibles in the foundry drip molten metal - wait for the drop.
+  Fire jets hang from burner pipes - the pipe is a wall, the flame blocks
+  the passage while it burns, and the dash does not help. Most jets pulse -
+  wait until they go out. Jets with a lever in front burn without a break
+  and nobody gets through. Every lever has a job: it opens the way, opens
+  a sealed hall, or guards a reward - under the flame or in a niche behind
+  it (in the foundry: an extra life).
+  Cracked rock and steel walls crumble under fire - there is always a
+  secret, a reward or a way behind them.
+  The deep lab has key card doors (NEED CARD!): find the card first.
+  Spike pits there are too wide to jump - swing across on the steel rings
+  with the grappling hook. When the power goes out (POWER OFF!), only
+  monitors, tanks and light strips still glow.
+  Stage 5 (ORE BELT) is a tall flight stage: the screen also follows you
+  up and down. Look for other routes above and below. Every fourth wave
+  formation you shoot down completely leaves an extra life - fly well and
+  you win lives back before the valley. When the boss's tractor beam grabs you,
+  steer away and shoot into its open maw.
+  Stage 7 (the last stage, after the valley) puts all your abilities to the
+  test - puzzles AND action. Stand next to a puzzle part and press fire to use it.
+  7-1 REACTOR: a big reactor with a central shaft - the floor fan carries you
+  all the way up, and walkways lead into three wings. Each wing hides one dead
+  power node behind its own puzzle and its own dangers: a coolant basin that
+  only drains when a crate holds the pressure plate down, a crusher works with
+  a low vent and a spike pit, a hook bridge over crumbling plates. All three
+  nodes open the big blast door - its three lamps show how many are on. Behind
+  it waits the COOLANT WARDEN, a heavy guard who sprays coolant. Then the
+  safety corridor: below, crushers, a dash barrier and a hook pit lead to a
+  sealed gate - a fan carries you up, and the fourth node waits in the coil
+  hall above the coolant works. Cracked steel plates hide secret rooms:
+  shoot them four times. Stone sentinels, big and small, and core crabs
+  guard the reactor. Floor fans blow a column of air upwards -
+  stand in it. Crumbling plates crack and fall (they come back). Blast doors:
+  green lamp open, red flashing lamp - it slams shut. At the end: the NEXUS
+  HEART.
+  7-2 NEXUS CORE: the core chamber in the middle, three blast doors in a row
+  on its right - each wing opens one: the light hall (the dark energy source
+  is its own switch - stand next to it and press fire; then turn the four
+  deflectors), the plate hall (two crates on two pressure plates) and the
+  overload corridor (a WALL OF FIRE chases you - RUN!). Green lamps above a
+  door: done. Behind the doors you drop into the cooling shaft: crushers,
+  crumbling plates over coolant, a timed blast door, a hook pit - and the CORE
+  SENTINEL, an armoured sphere that opens up and fires from its core. Bats
+  dive at you, spark wisps scan the halls. The high hall behind the light
+  hall is free to explore (a cracked steel plate hides a secret room). Barriers that are
+  gone leave their empty emitters behind. The final boss is the
+  GIANT ROBOT from the intro: plasma fans, the fist slams where it aimed (move
+  away, then jump the shock wave), the core beam above the floor (jump), quakes
+  and wisps. After each attack its core opens (SHOOT CORE!).
+  Every boss: now and then a big fire roll comes (JUMP! / ROLL BALL!,
+  with the Aegis skin SHIELD!) - jump through the gap of the low roll,
+  roll under the chest-high one as the ball, or switch the skin on.
+  Some walls are not real - walk into them.
+  Full solution: Tal-Loesung.txt.
+  After the credits: outtakes from the making of the game. Fire skips, ESC ends.
+  Stage 6 (THE VALLEY): the crash destroyed your weapons - only the
+  suit's emergency shield still works (blue on the pad); in the valley
+  it recharges by itself, bombs do not work there. Fire
+  now USES things (with nothing there it only clicks) - the way on is
+  through puzzles in big overgrown ruins. Everything you can use glows
+  gold: energy nodes (fire at each one), levers, stone blocks, pressure
+  plates, mirrors and rune sockets. Rune stones lie scattered around,
+  each with a sign: wave, bolt, eye or sun. Touch one to pick it up
+  (RUNES 1/3 stays in the status bar). At a socket, fire sets in one of
+  your stones, fire again swaps it for the next. The painted signs show
+  which stone goes where (sockets from left to right) - the painting is
+  hidden, and the order is new in every game. Some walls are not real - walk into them. Picking up a stone
+  wakes the guards. Wrong order: the stones pop out (WRONG RUNE), the
+  guards come, you keep your stones and try again. When something opens
+  out of sight, the view swings over to it for a moment. Stone blocks: walk against
+  them to push them onto pressure plates; a lever puts them back. Mirrors:
+  fire turns them - lead the light beam into the lock.
+  6-1: the ball lies in the wreck, the grappling hook comes later; the
+  exit is in the middle of the map. 6-2: the air dash, and before the end
+  the chain lightning (an emergency weapon). Behind the rune gate stands
+  your weapon crate - touch it to get your weapons back. Stuck? Tal-Loesung.txt has the full solution.
+
+HIGH SCORES
+  Title menu: HIGH SCORES (fire: back). If your score makes the top ten
+  when the game ends, enter your name: up/down picks a letter, left/right
+  moves, fire takes the letter. Saved on your hard disk (hiscore.dat in the
+  game folder; on the CD32 in its built-in memory).
+
+DIFFICULTY
+  NORMAL  every hit costs more, enemies take more hits, aim where you are
+          going, hunt you and come from both sides. Hearts give half your
+          energy back. Guardians are tough - beating one drops an extra life;
+          jumping on a guardian only hurts you.
+  HARD    all of that and more: hits cost even more, you blink only briefly
+          after a hit, enemies take twice the hits, hearts give a third,
+          extras are rare and you get two continues.
+  In the valley, while you have no weapon, hits cost only the old amount -
+  you cannot fight back there. You can collect up to 99 lives.

@@ -1,0 +1,74 @@
+; The Lost Hero - Installation auf Festplatte / hard disk installation
+; Start per Doppelklick (C:IconX). Benoetigt Workbench 2.04 oder neuer.
+FailAt 21
+Echo "The Lost Hero - hard disk installation*N"
+RequestFile >ENV:TLHDest DRAWERSONLY NOICONS TITLE "Install The Lost Hero into which drawer?" DRAWER "SYS:" POSITIVE "Install"
+If WARN
+  RequestChoice >NIL: "The Lost Hero" "Installation cancelled." "OK"
+  Quit
+EndIf
+CD $TLHDest
+If EXISTS TheLostHero
+  RequestChoice >ENV:TLHOk "The Lost Hero" "The drawer TheLostHero already exists.*NUpdate the game files in it?" "Update" "Cancel"
+  If $TLHOk EQ 0
+    Delete >NIL: ENV:TLHDest ENV:TLHOk QUIET
+    Quit
+  EndIf
+Else
+  MakeDir TheLostHero
+EndIf
+Echo "Copying the game ..."
+Copy >NIL: LostHero:LostHero TO TheLostHero CLONE
+Copy >NIL: LostHero:LostHero.bin TO TheLostHero CLONE
+Copy >NIL: LostHero:LostHero.info TO TheLostHero CLONE
+If NOT EXISTS TheLostHero/data
+  MakeDir TheLostHero/data
+EndIf
+Copy >NIL: LostHero:data/#? TO TheLostHero/data CLONE
+If WARN
+  RequestChoice >NIL: "The Lost Hero" "Copying failed - is there enough free space?" "OK"
+  Quit
+EndIf
+RequestChoice >NIL: "The Lost Hero" "Please insert DISK 2 (LostHero2)*Ninto any drive and click OK." "OK"
+If NOT EXISTS TheLostHero/data2
+  MakeDir TheLostHero/data2
+EndIf
+Copy >NIL: LostHero2:data2/#? TO TheLostHero/data2 CLONE
+Copy >NIL: LostHero2:ReadMe TO TheLostHero CLONE
+Copy >NIL: LostHero2:ReadMe.info TO TheLostHero CLONE
+If NOT EXISTS TheLostHero.info
+  Copy >NIL: LostHero2:Drawer.info TO TheLostHero.info CLONE
+EndIf
+If WARN
+  RequestChoice >NIL: "The Lost Hero" "Copying disk 2 failed." "OK"
+  Quit
+EndIf
+RequestChoice >NIL: "The Lost Hero" "Please insert DISK 3 (LostHero3)*Ninto any drive and click OK." "OK"
+If NOT EXISTS TheLostHero/data3
+  MakeDir TheLostHero/data3
+EndIf
+Copy >NIL: LostHero3:data3/#? TO TheLostHero/data3 CLONE
+If WARN
+  RequestChoice >NIL: "The Lost Hero" "Copying disk 3 failed." "OK"
+  Quit
+EndIf
+RequestChoice >NIL: "The Lost Hero" "Please insert DISK 4 (LostHero4)*Ninto any drive and click OK." "OK"
+If NOT EXISTS TheLostHero/data4
+  MakeDir TheLostHero/data4
+EndIf
+Copy >NIL: LostHero4:data4/#? TO TheLostHero/data4 CLONE
+If WARN
+  RequestChoice >NIL: "The Lost Hero" "Copying disk 4 failed." "OK"
+  Quit
+EndIf
+RequestChoice >NIL: "The Lost Hero" "Please insert DISK 5 (LostHero5)*Ninto any drive and click OK." "OK"
+If NOT EXISTS TheLostHero/data5
+  MakeDir TheLostHero/data5
+EndIf
+Copy >NIL: LostHero5:data5/#? TO TheLostHero/data5 CLONE
+If WARN
+  RequestChoice >NIL: "The Lost Hero" "Copying disk 5 failed." "OK"
+  Quit
+EndIf
+Delete >NIL: ENV:TLHDest ENV:TLHOk QUIET
+RequestChoice >NIL: "The Lost Hero" "Installation complete.*NStart the game with the LostHero icon*Nin the drawer TheLostHero." "Great"

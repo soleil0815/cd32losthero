@@ -1,0 +1,183 @@
+THE LOST HERO 0.159 - Loesung fuer das Tal (6-1, 6-2) und die letzte Stufe (7-1, 7-2)
+=====================================================================================
+
+Nur lesen, wenn du feststeckst. Im Spiel geben die Tafeln nur Hinweise.
+
+Grundsaetzliches
+- Das Gewehr hat im Tal keine Energie. FEUER benutzt Dinge: Knoten, Hebel,
+  Sockel, Spiegel, Strahlquelle. Feuer ins Leere: nur ein trockenes Klicken.
+- Alles, was man benutzen kann, glimmt golden und pulsiert.
+- Runensteine hebt man auf, indem man sie beruehrt. Danach kommen Flieger.
+  Die Anzeige "RUNES n/3" bleibt im Meldungsfeld stehen. Auf jedem Stein
+  ist ein Zeichen: WELLE, BLITZ, AUGE oder SONNE.
+- Sockel: Feuer setzt einen mitgebrachten Stein ein, nochmal Feuer tauscht
+  ihn gegen den naechsten. Sind alle Sockel belegt, wird geprueft. Falsch:
+  die Steine springen heraus ("WRONG RUNE") und Flieger kommen - die Steine
+  behaelt man.
+- Das Wandbild zeigt die Zeichen in der Reihenfolge der Sockel von links
+  nach rechts. Die Reihenfolge wird bei jedem neuen Spiel neu ausgewuerfelt -
+  sie steht deshalb hier nicht, nur wo das Wandbild ist.
+- Gelesene Tafeln bleiben stehen; beruehren zeigt sie noch einmal.
+- Oeffnet etwas ausserhalb des Bildes, faehrt die Kamera kurz dorthin.
+- Manche Waende sind nicht echt: einfach hineinlaufen.
+- Es gibt keine Sackgassen. Wer irgendwo hinunterfaellt, kommt wieder heraus.
+
+---------------------------------------------------------------------------
+6-1 THE VALLEY
+---------------------------------------------------------------------------
+1. Absturzstelle (oben links): im Wrack die Kugel-Kapsel nehmen. Durch den
+   niedrigen Gang in der Ruinenmauer als Kugel rollen (2x runter).
+2. Grosse Halle: in der Mitte der Tempel mit dem Runentor, davor drei leere
+   Sockel und eine Tafel. Rechts der Hebel - er meldet "NEED NODES".
+3. Drei Energieknoten anschalten (Feuer daran):
+   a) Westhoehle: ganz links in der Halle durch den niedrigen Gang (Kugel),
+      ueber zwei Plattformen auf den hohen Sims - Knoten.
+   b) Ostturm: durch die Tuer rechts in der Halle, ueber die Plattformen ganz
+      nach oben - Knoten auf dem oberen Sims.
+   c) Untere Osthoehle: im Boden des Ostturms ein Schacht nach unten -
+      Knoten ganz links in der Hoehle.
+4. Runensteine:
+   - SONNE: Westhoehle, unten links in der niedrigen Nische (als Kugel).
+   - WELLE: Ostturm, auf halber Hoehe rechts ist ein Sims vor einer Wand.
+     Die Wand ist nicht echt - hineinlaufen, dahinter liegt der Stein.
+   - AUGE: siehe 6.
+5. Wandbild (Reihenfolge) und Extraleben: untere Osthoehle, links neben dem
+   dritten Knoten ist die Wand nicht echt. Dahinter der Geheimraum, an der
+   Decke die drei Zeichen (die Reihenfolge fuer die Sockel).
+6. Hebel in der Halle (jetzt mit Strom): die Bodenluke rechts daneben geht
+   auf. Hinunterfallen, die Haken-Kapsel nehmen, mit dem Haken an den Ringen
+   ueber die Stachelgrube nach links. Dort der Stein AUGE. Ganz links
+   fuehrt ein Schacht mit Plattformen durch ein Gitter zurueck in die Halle.
+7. Sockel vor dem Tor, von links nach rechts wie auf dem Wandbild (an jedem
+   Sockel so oft Feuer, bis das richtige Zeichen sitzt). Das Tor geht auf,
+   im Tempel steht der Aufzug - Ausgang.
+
+---------------------------------------------------------------------------
+6-2 VALLEY GATE
+---------------------------------------------------------------------------
+1. Vorhalle: Dash-Kapsel nehmen, mit dem Dash durch die leuchtende Membran.
+2. Plattenraum: drei Druckplatten nebeneinander rechts am Becken, drei
+   Bloecke. Ein Hebel ganz links stellt alle Bloecke zurueck. Jeden Block
+   einfach nach rechts schieben, bis er anstoesst.
+   a) Block 1 steht unten links: nach rechts, bis er am Beckenrand steht.
+   b) Ueber die Plattform links auf den Sims. Block 2 nach rechts vom Sims
+      schubsen, er faellt hinunter. Unten nach rechts bis an Block 1.
+   c) Block 3 sieht man oben in einer Kammer. Vom Sims ueber zwei kleine
+      Stufen nach oben, dort ist die linke Kammerwand nicht echt.
+      Hineinlaufen, Block 3 nach rechts hinausschieben, er faellt hinunter.
+      Unten nach rechts bis an Block 2. Das Wasser im Becken laeuft ab.
+3. Ins leere Becken: unten ein Gang nach links zur Pinkhoehle - Stein
+   BLITZ. Ganz links ist die Wand nicht echt: Geheimraum mit Wandbild
+   und Extraleben. Ueber die Plattformen und das Gitter
+   geht es zurueck in den Plattenraum.
+4. Ueber das Becken nach rechts in die grosse Halle. Oben links fuehrt ein
+   Schacht mit versetzten Plattformen zur Turmkammer - Stein WELLE.
+5. Ganz rechts in der Halle hinauf zur Spiegelkammer. Die Strahlquelle links
+   ist dunkel ("NEED RUNE!") - mit dem Stein WELLE Feuer daran, sie leuchtet.
+   Spiegel mit Feuer drehen: der Strahl muss am ersten Spiegel nach unten, am
+   zweiten nach rechts und am dritten nach oben ins Schloss an der Decke.
+6. Das Tor rechts geht auf: Kettenblitz-Kapsel (eine Notwaffe) und der
+   Stein SONNE. Durch das Loch im Boden hinunter, der Gang fuehrt zurueck
+   in die Halle.
+7. Sockel vor dem Heiligtum, von links nach rechts wie auf dem Wandbild.
+   Das Tor geht auf. Die Waffenkiste dahinter einfach anfassen - sie springt
+   auf, Waffe und Ausruestung sind zurueck. Dann in den Aufzug.
+
+
+7-1 REACTOR
+-----------
+Benutzen: neben das Teil stellen und FEUER (das Gewehr schiesst mit).
+Ziel: drei tote Energieknoten anschalten - dann geht das grosse Panzertor
+unten in der Stampferhalle auf. Die Reihenfolge ist egal. Unten in der
+Statusleiste steht beim Einschalten "NODES 1/3" usw. Ueber jedem Panzertor
+sitzen drei Lampen: gruen = so viel ist schon erfuellt (rot = fehlt noch).
+Der Reaktorschacht (gleich rechts vom Eingang) ist die Mitte: das Geblaese
+rechts im Schacht traegt bis unters Dach, unterwegs fuehren Stege in die
+Fluegel (links oben, rechts in der Mitte, ganz oben rechts).
+- Knoten 1 (Kuehlpumpen, Steg links oben): das giftige Becken versperrt den
+  Weg. Ueber die Stufen rechts auf den Sims, die Kiste nach rechts schieben,
+  bis sie hinunterfaellt - sie landet genau auf der Druckplatte. Das Becken
+  laeuft ab. Hinein, ganz links unten als KUGEL (zweimal runter) durch
+  den niedrigen Gang in die Kammer mit dem Knoten. Der Hebel rechts stellt die
+  Kiste zurueck.
+- Knoten 2 (Rollwerk, Steg rechts in der Mitte): am Stampfer vorbei, als Kugel
+  durch den Rollgang (Stampfer darin - im Takt), Barriere mit dem Dash, an den
+  drei Ringen ueber die Stachelgrube, Hinterhalt. Am Ende der Knoten.
+  Geheimraum: ganz rechts ist die Wand rissig - viermal draufschiessen, sie
+  bricht auf. Hineinlaufen, dann liegt der Schatz da.
+- Knoten 3 (Hakenbruecke, oben): Ringe ueber der Stachelgrube, broeckelnde
+  Platten ueber dem Kuehlmittel (nicht stehen bleiben), dann das Geblaese
+  hinauf auf den hohen Sims. Danach rechts durch den Schacht hinunter - man
+  landet in der Stampferhalle beim Panzertor.
+Stampferhalle (unten rechts vom Schacht): Stampfer und Panzerschott im Takt,
+broeckelnde Bruecke ueber Kuehlmittel - am Ende das grosse Panzertor.
+Kuehlwerk (hinter dem Tor): Zwischenboss COOLANT WARDEN - er zielt kurz und
+spritzt dann eine Salve Kuehlmittel waagerecht: drueberspringen oder ducken,
+dann von hinten schiessen. Er haelt einiges aus und laesst ein Extraleben
+fallen. Das Becken unter der niedrigen Decke
+versperrt den Weg. Ins Geblaese, oben nach rechts auf den Sims, die Kiste nach
+rechts hinunterschubsen - sie faellt genau auf die Druckplatte, das Becken
+laeuft ab. Hebel: Kiste zurueck.
+Sicherungsgang (rechts vom Kuehlwerk, neu in 0.149): Stampfer im Wechsel,
+broeckelnde Platten ueber Kuehlmittel, Barriere (Dash), Ringe ueber der
+Stachelgrube. Dann traegt ein Geblaese hinauf in den oberen Gang - unten geht
+es nicht weiter: das Sicherungstor ist zu ("SEALED").
+- Knoten 4 (Spulenhalle): oben nach links ueber die broeckelnden Platten und
+  an zwei Ringen ueber die Stachelgrube, durch die offene Wand in die
+  Spulenhalle. Am Stampfer vorbei, ueber die Stufen, an den Ringen ueber die
+  zweite Stachelgrube, dann das Geblaese links hinauf auf den hohen Sims -
+  Knoten 4. Geheimraum: ganz links in der Spulenhalle ist die Wand rissig
+  (viermal schiessen). Zurueck nach rechts in den oberen Gang und kurz hinter
+  dem Geblaese durch das Loch hinunter: Zeit-Schott im Takt, das Tor ist offen.
+- Dachgang (oben, frei): vom Ende der Hakenbruecke nach rechts, broeckelnde
+  Platten ueber Stacheln, Ringe, Geschuetz - durch ein Loch hinunter in die
+  Spulenhalle (Abkuerzung zu Knoten 4).
+Hinter dem Tor: zwei Stampfer, broeckelnde Bruecke, Hinterhalt. Am Ende ins
+Geblaese, oben nach rechts, Barriere: Dash. Vorboss NEXUS HEART.
+
+7-2 NEXUS CORE
+--------------
+Ziel: drei Panzertore hintereinander (I, II, III) rechts unten in der
+Kernkammer - jedes oeffnet ein Fluegel. Die Reihenfolge ist egal.
+Vom Sims in den Schacht, ueber die broeckelnden Stufen hinunter in die
+Kernkammer. Die drei Lampen ueber jedem Tor zeigen, ob sein Fluegel erledigt
+ist (Tor II: eine Lampe je Kiste auf ihrer Platte).
+- Tor I (Strahlhalle, oben): links in der Kernkammer traegt ein Geblaese
+  hinauf. Die Energiequelle ist anfangs AUS - sie ist selbst der Schalter:
+  daneben stellen und FEUER. Vier Umlenker (FEUER daneben dreht sie), am
+  Anfang stehen alle vier falsch - jeden genau einmal drehen:
+  - unten (U1): der Strahl geht nach OBEN,
+  - darueber (U2, ueber die Plattformen): nach RECHTS,
+  - rechts oben (U3, ueber die Plattformen oder am Ring): nach UNTEN,
+  - darunter am Boden (U4): nach RECHTS ins Schloss.
+  Zurueck: neben dem Geblaese durch das Loch hinunterfallen.
+- Tor II (Plattensaal, unten): durch das Loch rechts im Boden der Kernkammer
+  hinunter. Zwei Kisten, zwei Druckplatten: Kiste 1 (am Boden) nach links bis
+  auf die Platte ganz links schieben. Kiste 2 liegt oben auf dem Sims - ueber
+  die Stufen rechts hinauf und nach links hinunterschubsen: sie faellt genau
+  auf die zweite Platte. Stehen beide, geht Tor II auf und bleibt offen.
+  Der Hebel ganz links stellt die Kisten zurueck.
+  Geheimraum: ganz links ist die Wand rissig - viermal schiessen.
+  Zurueck hinauf: das Geblaese in der Mitte des Saals.
+- Tor III (Ueberlast, rechts oben): ueber den Steg rechts in der Kernkammer in
+  den Gang - eine Feuerwand bricht los, RENNEN! Am Stampfer kurz warten, ueber
+  die broeckelnde Bruecke (nicht stehen bleiben). Vor dem Rollgang erlischt die
+  Wand. Dann in Ruhe als Kugel durch den Rollgang unter dem Stampfer, an den
+  Ringen ueber die Stachelgrube. Am Ende der Knoten.
+- Hochhalle (frei, neu in 0.149): rechts in der Strahlhalle am Boden weiter
+  nach rechts. Stufen, Stampfer, Ringe ueber der Stachelgrube, broeckelnde
+  Platten. Ganz rechts eine rissige Wand (viermal schiessen): Geheimraum.
+Sind alle drei Tore offen: hinter Tor III durch das Loch im Boden hinunter in
+den Kuehlschacht (neu in 0.149): Stampfer, broeckelnde Bruecke ueber
+Kuehlmittel, Zeit-Schott im Takt, Ringe ueber der Stachelgrube. Danach
+wartet der Zwischenboss CORE SENTINEL, eine schwebende Panzerkugel. Klappt
+sie auf, feuert sie aus dem offenen Kern drei Plasmakugeln auf dich:
+ausweichen, dann auf die Kugel schiessen. Danach traegt das Geblaese hinauf
+zum Vorraum: ins naechste Geblaese, Barriere (Dash),
+dann der Endboss, der RIESENROBOTER:
+   - Faecher aus Plasmakugeln: in die Luecke.
+   - "MOVE AWAY!": die Faust holt aus und faehrt ueber deinen Platz - weg da,
+     dann ueber die Druckwelle am Boden springen.
+   - "JUMP!": der Kernstrahl knapp ueber dem Boden - springen.
+   - Beben: Truemmer fallen, nur eine Luecke bleibt. Unter 60 %: Irrlichter.
+   - Danach steht der Kern offen ("SHOOT CORE!") - nur jetzt zaehlen Treffer.

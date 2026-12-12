@@ -1,0 +1,7 @@
+build/
+__pycache__/
+samples/
+tools/vasmm68k_mot
+*.rom
+*.ROM
+CD32.TM

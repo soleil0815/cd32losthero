@@ -1,0 +1,26 @@
+Ein_ferner_Lichtblick|Ein ferner Lichtblick|Title
+Beneath_the_Iron_Shell|Beneath the Iron Shell|1-1 Biowork Caverns
+Orbiting_Colony_Prime|Orbiting Colony Prime|1-1 Biowork Caverns
+Descending_the_Iron_Halls|Descending the Iron Halls|1-2 The Depths
+Descent_into_the_Moonbase|Descent into the Moonbase|1-2 The Depths
+Hydraulic_Overload|Hydraulic Overload|2-1 The Foundry
+Steel_Colossus|Steel Colossus|2-1 The Foundry
+Titanium_Piston|Titanium Piston|2-2 Smelter Core
+Stahl_gegen_Maschine|Stahl gegen Maschine|2-2 Smelter Core
+Locked_Inside_Sector_Nine|Locked Inside Sector Nine|3-1 Deep Lab
+Beyond_The_Iron_Vault|Beyond the Iron Vault|3-1 Deep Lab
+The_Sunken_Hull|The Sunken Hull|3-2 Flooded Vault
+Below_the_Pressure_Hull|Below the Pressure Hull|3-2 Flooded Vault
+Beyond_the_Known_Sector|Beyond the Known Sector|4 Sky Raid
+High_Gravity_Run|High Gravity Run|4 Sky Raid
+Crossing_the_Belt|Crossing the Belt|5 Ore Belt
+Gravity_Well_Breach|Gravity Well Breach|5 Ore Belt
+Morning_Light_on_Ruined_Steel|Morning Light on Ruined Steel|6-1 The Valley
+Crown_of_Morning_Stars|Crown of Morning Stars|6-1 The Valley
+Sunrise_Over_Sector_Seven|Sunrise Over Sector Seven|6-2 Valley Gate
+Beneath_The_Midnight_Water|Beneath the Midnight Water|6-2 Valley Gate
+March_on_the_Iron_Bastion|March on the Iron Bastion|7-1 Reactor
+Titan_s_Wake|Titan's Wake|7-1 Reactor
+Approaching_the_Last_Gate|Approaching the Last Gate|7-2 Nexus Core
+Orion_s_Final_Approach|Orion's Final Approach|7-2 Nexus Core
+Against_The_Burning_Horizon|Against the Burning Horizon|Ending

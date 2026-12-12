@@ -1,0 +1,74 @@
+# The Lost Hero
+
+*An action game for the Amiga CD32 and the Amiga 1200 with CD-ROM drive.*
+
+<p align="center">
+  <img src="docs/screenshots/title.png" width="48%"> <img src="docs/screenshots/gameplay.png" width="48%">
+  <img src="docs/screenshots/boss-scorpion.png" width="48%"> <img src="docs/screenshots/boss-colossus.png" width="48%">
+  <img src="docs/screenshots/boss-leviathan.png" width="48%"> <img src="docs/screenshots/boss-heart.png" width="48%">
+  <img src="docs/screenshots/boss-robot.png" width="48%">
+</p>
+
+## A small dream come true
+
+Thirty years ago, a game like this was what we dreamed of when we sat in front of
+our Amigas: a fast run-and-gun adventure with huge bosses, big explosions and
+music that comes straight off the CD. **The Lost Hero** is that dream, made real at
+last.
+
+It is also a feasibility study. Can you still write a complete, polished game for
+an exotic system like the Amiga today, in 68k assembler, with hardware sprites,
+blitter objects and copper tricks, and do it together with an AI? It turns out you
+can. It took a lot of patience, around 150 play-throughs and plenty of "that boss
+is still leaving bits of himself on the screen". The result is not a quick tech demo
+but a full game: twelve sections, seven bosses, a story, a soundtrack and a few
+trashy dialogues in the credits, just like in the good old days.
+
+Fans of the classics will recognise where the inspiration comes from. That is on
+purpose: The Lost Hero is not a clone but a game of its own, a love letter to a
+great era. Every game borrows ideas from the ones before it. That is how new
+games are made.
+
+## The story
+
+One night NEXUS awakes, and with it THE CONTROLLER. It fuses steel and flesh into
+an army of machines, and the colony falls before the sun rises. One hero is left.
+
+## Downloads
+
+| File | What it is |
+| --- | --- |
+| `TheLostHero-1.0-CD32.zip` | **The full game**: CD image (ISO, CUE and audio tracks) to burn or to use in an emulator, with a short burning guide (`BURNING.txt`). |
+| `TheLostHero-1.0-HD.zip` | Ready-installed hard disk version for the A1200: copy the folder to your hard disk and double-click the icon. **No music**, only sound effects and ambient sounds. |
+
+The soundtrack (MP3 with cover art) and the game manual will follow on the release page.
+
+## Requirements
+
+- **Amiga CD32**, or an **Amiga 1200 with CD-ROM drive** (68020 or better, 2 MB Chip RAM).
+- Or an emulator such as FS-UAE or WinUAE in CD32 mode. You need your own Kickstart ROMs.
+- **The music plays from the CD.** Without a CD you only get sound effects and ambient sounds.
+- A1200 with CD-ROM drive: the CD audio comes out of the drive itself (front headphone
+  socket or rear audio output), not out of the Amiga. Connect it to your speakers or
+  a small mixer together with the Amiga's sound.
+
+## Building from source
+
+The game is built on Linux with `sh build.sh`. You need:
+
+- Python 3 with NumPy and Pillow
+- the vasm assembler (`vasmm68k_mot`, Motorola syntax), copied to `tools/vasmm68k_mot`
+- amitools (`xdftool`) and espeak-ng
+
+The finished game ends up in `build/`. To build the CD image, the script
+`tools/cd32/mkcd.sh` needs the soundtrack files and, for a CD that boots on a real CD32,
+the CD32 trademark file, which is not included here.
+
+## Licence
+
+- Source code: **GNU GPL v3.0** (`LICENSE`).
+- Graphics, music, sound, story, texts, manual and cover art: **CC BY-NC-SA 4.0**
+  (`LICENSE-ASSETS.md`).
+- Kickstart ROMs and the CD32 trademark file are **not** part of this repository.
+
+(C) 2026 soleil0815
