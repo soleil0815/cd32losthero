@@ -2,6 +2,8 @@
 
 *An action game for the Amiga CD32 and the Amiga 1200 with CD-ROM drive.*
 
+<p align="center"><img src="docs/box/TheLostHero-Box-front.png" width="420" alt="The Lost Hero box art"></p>
+
 <p align="center">
   <img src="docs/screenshots/title.png" width="48%"> <img src="docs/screenshots/gameplay.png" width="48%">
   <img src="docs/screenshots/boss-scorpion.png" width="48%"> <img src="docs/screenshots/boss-colossus.png" width="48%">
@@ -40,6 +42,8 @@ an army of machines, and the colony falls before the sun rises. One hero is left
 | --- | --- |
 | `TheLostHero-1.0-CD32.zip` | **The full game**: CD image (ISO, CUE and audio tracks) to burn or to use in an emulator, with a short burning guide (`BURNING.txt`). |
 | `TheLostHero-1.0-HD.zip` | Ready-installed hard disk version for the A1200: copy the folder to your hard disk and double-click the icon. **No music**, only sound effects and ambient sounds. |
+
+**Box art:** [front](docs/box/TheLostHero-Box-front.png), [back](docs/box/TheLostHero-Box-back.png), [complete box, flat](docs/box/TheLostHero-Box-flat.png) – print it and build your own box.
 
 **Game manual:** [docs/TheLostHero-Manual.pdf](docs/TheLostHero-Manual.pdf) (English, 11 pages).
 
