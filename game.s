@@ -1287,6 +1287,9 @@ add_score:
 	ifd	PERF
 	rts
 	endif
+	ifd	WINLOG
+	rts
+	endif
 	add.l	d0,score
 	move.w	#1,scoredirty
 	rts
@@ -1957,6 +1960,11 @@ bullet_hit:
 	cmp.w	bwincap,d2
 	blt.s	.bw3
 	move.w	#1,sndroar		; Anteil erreicht: er bruellt einmal, weitere Treffer prallen ab
+	ifd	WINLOG
+	move.w	bspos,d2
+	sub.w	wlopen,d2
+	move.w	d2,wlt
+	endif
 .bw3:
 	sub.w	d4,bhp			; 0.98: erst HUD merken, DANN abziehen - in 0.97 stand der Vergleich hinter dem
 	bgt.s	.hit			; move, der Boss starb nie (soleil0815: "der will nicht sterben")
@@ -8448,7 +8456,7 @@ boss_begin:
 	divu.w	d1,d0
 	move.w	d0,bwincap
 	bra.s	.wdd
-.wdv:	dc.w	12,15
+.wdv:	dc.w	8,10			; 1.0.1: Anteil je Fenster wie vorher (Energie zwei Drittel), also ein Drittel weniger Fenster
 .wdd:
 	clr.w	bwinhit
 	clr.w	armph
@@ -10818,7 +10826,7 @@ boss_script:
 .x:
 .x0:	rts
 ; 0.164x: Rundenlaenge in Phase 2 (0 = wie Phase 1) - Skorpion, Leviathan, Koloss, Aal, Erzfresser, Herz, Roboter
-.len2:	dc.w	0,0,0,0,0,975,0
+.len2:	dc.w	0,0,0,0,0,883,0
 .tab:	dc.w	.msg-.tab,.blink-.tab,.open-.tab,.close-.tab,.floor-.tab,.mark-.tab
 	dc.w	.drop-.tab,.fan-.tab,.wall-.tab,.row-.tab,.quake-.tab,.warn-.tab,.beam-.tab
 	dc.w	.pull-.tab,.rocks-.tab,.erupt-.tab,.arm-.tab,.zap-.tab,.lunge-.tab,.dive-.tab,.spark-.tab
@@ -10828,7 +10836,11 @@ boss_script:
 ; Wert = Typ * 256 + Anzahl. Schwarm (4) fliegt von rechts auf Heldenhoehe herein, Kriecher (1) und Waechter (2)
 ; treten vor dem Boss aus (Labor: Tankmutanten, die springen; Giesserei: Hammerwaechter). Danach wartet das
 ; Drehbuch (B_WAIT), bis sie weg sind - der Boss greift solange nicht an.
-.adds:	move.w	d2,d6
+.adds:
+	ifd	NOHELP			; Testfassung (1.0.1): ohne Helfer (Kampflaenge und Tod pruefen)
+	rts
+	endif
+	move.w	d2,d6
 	lsr.w	#8,d6			; d6 = Typ
 	and.w	#$ff,d2
 	subq.w	#1,d2
@@ -11013,7 +11025,11 @@ boss_script:
 	rts
 .qseq:	dc.b	2,5,0,4,1,3		; Luecke: Spalten n und n+1 von 8 (je 40 Pixel)
 .sseq:	dc.b	0,2,1,5,4,5		; 0.164x Skorpion: Boss rechts -> Luecke links (0,2,1), Boss links -> rechts (5,4,5)
-.drone:	move.w	d2,ambn			; 0.131 Nexus Heart: Irrlichter brechen aus der Arenadecke (Hinterhalt-Ablauf)
+.drone:
+	ifd	NOHELP
+	rts
+	endif
+	move.w	d2,ambn			; 0.131 Nexus Heart: Irrlichter brechen aus der Arenadecke (Hinterhalt-Ablauf)
 	move.w	#6,ambt
 	clr.w	ambi			; 0.164y (soleil0815: "die Drohnen muessten dort auftauchen, wo der Held steht - dann
 	move.l	hx,d0			; koennte ich eine Bombe zuenden"): ueber dem Helden aus der Decke, je 28 Pixel links
@@ -11193,8 +11209,28 @@ boss_script:
 	clr.w	bbusy
 	clr.w	barmsg
 	clr.w	bwinhit			; 0.106
+	ifd	WINLOG
+	move.w	bspos,wlopen
+	move.w	#99,wlt
+	endif
 	rts
 .close:	clr.w	bopen
+	ifd	WINLOG			; Testfassung (1.0.1): Punkte = Schaden der letzten drei Fenster (je zwei Stellen)
+	movem.l	d0-d1,-(sp)
+	move.l	score,d0
+	divu.w	#10000,d0
+	clr.w	d0
+	swap	d0
+	mulu.w	#100,d0
+	move.w	wlt,d1
+	cmp.w	#99,d1
+	bls.s	.wl1
+	moveq	#99,d1
+.wl1:	add.l	d1,d0
+	move.l	d0,score
+	move.w	#1,scoredirty
+	movem.l	(sp)+,d0-d1
+	endif
 	rts
 .floor:	cmp.w	#6,lv_boss		; 0.164x Roboter (soleil0815: "der trifft mich mit seiner Hand immer"): die Druckwelle
 	bne.s	.fl9			; rollt erst nach dem Schlag von der Faust weg nach beiden Seiten - langsam
@@ -11511,13 +11547,13 @@ kol_ledge:
 ; Seite (feste Folge). Waehrenddessen bewegt er sich nicht. Unter 60 % am Ende der Runde ein angesagter Sprung.
 bscript1:
 	dc.w	1,B_MSG,26, 1,B_BLINK,16, 26,B_FLOOR,0, 54,B_FLOOR,0, 82,B_FLOOR,0
-	dc.w	110,B_MSG,27, 110,B_OPEN,0, 185,B_CLOSE,0
-	dc.w	190,B_MSG,25, 190,B_BLINK,12, 190,B_ARM,0
-	dc.w	250,B_MSG,27, 250,B_OPEN,0, 325,B_CLOSE,0
-	dc.w	330,B_MSG,28, 330,B_BLINK,12, 330,B_BACK,0, 366,B_DUST,50, 391,B_QUAKE,0
-	dc.w	410,B_MSG,27, 410,B_OPEN,0, 420,B_STRIKE,0, 485,B_CLOSE,0
-	dc.w	488,B_HOP+RAGE,0
-	dc.w	500,B_MSG,33, 500,B_BLINK,16, 520,B_ADDS,$0404, 526,B_WAIT,0, -1
+	dc.w	110,B_MSG,27, 110,B_OPEN,0, 166,B_CLOSE,0
+	dc.w	171,B_MSG,25, 171,B_BLINK,12, 171,B_ARM,0
+	dc.w	231,B_MSG,27, 231,B_OPEN,0, 287,B_CLOSE,0
+	dc.w	292,B_MSG,28, 292,B_BLINK,12, 292,B_BACK,0, 328,B_DUST,50, 353,B_QUAKE,0
+	dc.w	372,B_MSG,27, 372,B_OPEN,0, 382,B_STRIKE,0, 438,B_CLOSE,0
+	dc.w	441,B_HOP+RAGE,0
+	dc.w	453,B_MSG,33, 453,B_BLINK,16, 473,B_ADDS,$0404, 479,B_WAIT,0, -1
 ; 0.159 (soleil0815: "Bosse lesbar"): Regeln fuer alle Drehbuecher - 25 Bilder = 1 s (0.164x: stimmt jetzt wirklich,
 ; vorher liefen die Drehbuecher doppelt so schnell).
 ; 0.164n (soleil0815: "Abstaende von oben so schmal, dass ich nicht dazwischen passe"): Einschlaege von oben
@@ -11532,21 +11568,21 @@ bscript2:
 ; DANACH; Panzerkugel platzt in Fleischkapseln, erst wenn die durch sind, zwei Energiewellen; Kern offen.
 	dc.w	2,B_MSG,28, 2,B_BLINK,24, 30,B_WALL,0, 80,B_WALL,0, 130,B_WALL+RAGE,0
 	dc.w	150,B_MSG,25, 150,B_BLINK,12, 176,B_MISS,0, 200,B_MISS,0
-	dc.w	230,B_MSG,27, 230,B_OPEN,0, 300,B_CLOSE,0
-	dc.w	306,B_MSG,25, 306,B_BLINK,12, 306,B_BEAM,0, 350,B_BEAM+RAGE,-34
-	dc.w	392,B_MSG,25, 392,B_BLINK,12, 395,B_ORB,0
-	dc.w	465,B_MSG,26, 465,B_BLINK,12, 470,B_RING,0, 490,B_RING,0
-	dc.w	515,B_MSG,27, 515,B_OPEN,0, 585,B_CLOSE,0, -1
+	dc.w	230,B_MSG,27, 230,B_OPEN,0, 282,B_CLOSE,0
+	dc.w	288,B_MSG,25, 288,B_BLINK,12, 288,B_BEAM,0, 332,B_BEAM+RAGE,-34
+	dc.w	374,B_MSG,25, 374,B_BLINK,12, 377,B_ORB,0
+	dc.w	447,B_MSG,26, 447,B_BLINK,12, 452,B_RING,0, 472,B_RING,0
+	dc.w	497,B_MSG,27, 497,B_OPEN,0, 549,B_CLOSE,0, -1
 bscript5:
 ; ERZFRESSER (0.59; 0.164x, 400 Bilder): spuckt Erzbrocken (zwei feste Bahnen ueber/unter dem Schlund), dann
 ; ein Faecher; der Traktorstrahl zieht 3,6 s zum Mahlschlund, der Schlund steht dabei offen: gegenhalten und in den
 ; Kern schiessen - waehrend des Zugs kommt nichts anderes. Phase 2: danach ein angesagter Faecher.
 	dc.w	2,B_MSG,41, 2,B_BLINK,16, 30,B_ROCKS,-44, 30,B_ROCKS,44, 56,B_OPEN,0, 64,B_ROCKS,0
 	dc.w	102,B_MSG,28, 102,B_BLINK,12
-	dc.w	110,B_CLOSE,0, 128,B_FAN,5, 152,B_FAN+RAGE,3
-	dc.w	175,B_MSG,40, 175,B_BLINK,20, 200,B_PULL,180, 200,B_OPEN,0, 225,B_MSG,27, 292,B_CLOSE,0
-	dc.w	300,B_MSG+RAGE,28, 300,B_BLINK+RAGE,12, 326,B_FAN+RAGE,3
-	dc.w	350,B_MSG,41, 350,B_BLINK,12, 376,B_ROCKS,-20, 376,B_ROCKS+RAGE,30, -1
+	dc.w	108,B_CLOSE,0, 126,B_FAN,5, 150,B_FAN+RAGE,3
+	dc.w	173,B_MSG,40, 173,B_BLINK,20, 198,B_PULL,180, 198,B_OPEN,0, 223,B_MSG,27, 290,B_CLOSE,0
+	dc.w	298,B_MSG+RAGE,28, 298,B_BLINK+RAGE,12, 324,B_FAN+RAGE,3
+	dc.w	348,B_MSG,41, 348,B_BLINK,12, 374,B_ROCKS,-20, 374,B_ROCKS+RAGE,30, -1
 ;-----------------------------------------------------------------------------
 ; 0.132 RIESENROBOTER (Endboss; soleil0815: "der Roboter aus dem Intro"). 0.164x (soleil0815: "der trifft mich mit seiner
 ; Hand immer"), 760 Bilder: Plasmakugel-Faecher (FIND GAP!); der Arm holt aus (MOVE AWAY!, Marke am Boden) und schlaegt
@@ -11563,8 +11599,8 @@ bscript7:
 	dc.w	440,B_MSG,27, 440,B_OPEN,0, 450,B_STRIKE,0, 506,B_CLOSE,0
 	dc.w	512,B_MSG,28, 512,B_BLINK,20, 512,B_DUST,50, 537,B_QUAKE,0
 	dc.w	575,B_MSG+RAGE,33, 575,B_BLINK+RAGE,12, 583,B_DRONE+RAGE,2
-	dc.w	590,B_WAIT+RAGE,0, 650,B_MSG,28, 650,B_BLINK,12, 676,B_FAN,6
-	dc.w	705,B_MSG,27, 705,B_OPEN,0, 757,B_CLOSE,0, -1
+	dc.w	590,B_WAIT+RAGE,0, 620,B_MSG,28, 620,B_BLINK,12, 646,B_FAN,6
+	dc.w	675,B_MSG,27, 675,B_OPEN,0, 727,B_CLOSE,0, -1
 ;-----------------------------------------------------------------------------
 ; 0.131 NEXUS HEART (0.164x, 800 Bilder, Phase 2: 975): Feuerkugel-Faecher (FIND GAP!); Kanonenschuesse auf deiner
 ; Hoehe (JUMP!); Funkenregen an drei markierten Stellen, 64 Pixel auseinander (MOVE AWAY!); Irrlichter (AMBUSH!) -
@@ -11572,18 +11608,18 @@ bscript7:
 ; der Rundflug ueber dich hinweg (GO UNDER!) - waehrend des Flugs greift es nicht an.
 bscript6:
 	dc.w	1,B_MSG,28, 1,B_BLINK,20, 26,B_FAN,5, 48,B_FAN,4
-	dc.w	72,B_MSG,27, 72,B_OPEN,0, 142,B_CLOSE,0
-	dc.w	148,B_MSG,26, 148,B_BLINK,20, 152,B_MARK,0, 174,B_ROW,0, 188,B_ROW,-26, 202,B_ROW,0
-	dc.w	224,B_MSG,27, 224,B_OPEN,0, 234,B_STRIKE,0, 294,B_CLOSE,0
-	dc.w	300,B_MSG,25, 300,B_BLINK,24, 304,B_MARK,0, 304,B_WARN,-64, 304,B_WARN,0, 304,B_WARN,64
-	dc.w	336,B_DROP,-64, 336,B_DROP,0, 336,B_DROP,64
-	dc.w	366,B_MSG,27, 366,B_OPEN,0, 436,B_CLOSE,0
-	dc.w	442,B_MSG,33, 442,B_BLINK,20, 452,B_DRONE,2
-	dc.w	460,B_WAIT,0, 530,B_MSG,27, 530,B_OPEN,0, 600,B_CLOSE,0
-	dc.w	606,B_MSG,26, 606,B_BLINK,16, 610,B_MARK,0, 632,B_ROW,0, 642,B_ROW,-30, 652,B_ROW,0
-	dc.w	676,B_MSG+RAGE,28, 676,B_BLINK+RAGE,12, 702,B_FAN+RAGE,5
-	dc.w	725,B_MSG,27, 725,B_OPEN,0, 735,B_STRIKE,0, 795,B_CLOSE,0
-	dc.w	800,B_MSG+RAGE,76, 800,B_FLY+RAGE,360, -1
+	dc.w	72,B_MSG,27, 72,B_OPEN,0, 124,B_CLOSE,0
+	dc.w	130,B_MSG,26, 130,B_BLINK,20, 134,B_MARK,0, 156,B_ROW,0, 170,B_ROW,-26, 184,B_ROW,0
+	dc.w	206,B_MSG,27, 206,B_OPEN,0, 216,B_STRIKE,0, 272,B_CLOSE,0
+	dc.w	278,B_MSG,25, 278,B_BLINK,24, 282,B_MARK,0, 282,B_WARN,-64, 282,B_WARN,0, 282,B_WARN,64
+	dc.w	314,B_DROP,-64, 314,B_DROP,0, 314,B_DROP,64
+	dc.w	344,B_MSG,27, 344,B_OPEN,0, 396,B_CLOSE,0
+	dc.w	402,B_MSG,33, 402,B_BLINK,20, 412,B_DRONE,2
+	dc.w	420,B_WAIT,0, 460,B_MSG,27, 460,B_OPEN,0, 512,B_CLOSE,0
+	dc.w	518,B_MSG,26, 518,B_BLINK,16, 522,B_MARK,0, 544,B_ROW,0, 554,B_ROW,-30, 564,B_ROW,0
+	dc.w	588,B_MSG+RAGE,28, 588,B_BLINK+RAGE,12, 614,B_FAN+RAGE,5
+	dc.w	637,B_MSG,27, 637,B_OPEN,0, 647,B_STRIKE,0, 703,B_CLOSE,0
+	dc.w	708,B_MSG+RAGE,76, 708,B_FLY+RAGE,360, -1
 
 bscript4:
 ; ROBO-AAL (0.114; 0.164x, 990 Bilder - soleil0815: "zu schnell"): sechs Angriffe, jeder angesagt, danach 2,4 s offen:
@@ -11592,18 +11628,18 @@ bscript4:
 ; Abtauchen - Blasen, wo du bei der Ansage standest (MOVE AWAY!); Doppelwelle am Boden, 1,1 s Abstand (JUMP!) -
 ; danach keine Feuerwalze mehr. Phase 2: am Rundenende noch ein Klingenfaecher mit eigener Ansage.
 	dc.w	1,B_MSG,26, 1,B_BLINK,20, 20,B_MARK,0, 46,B_ROW,0, 76,B_ROW,0
-	dc.w	106,B_MSG,27, 106,B_OPEN,0, 166,B_CLOSE,0
-	dc.w	172,B_MSG,26, 172,B_BLINK,26, 174,B_SPARK,0, 178,B_SPARK,0, 182,B_SPARK,0, 186,B_SPARK,0, 190,B_SPARK,0, 194,B_SPARK,0, 200,B_ZAP,0
-	dc.w	222,B_MSG,27, 222,B_OPEN,0, 282,B_CLOSE,0
-	dc.w	288,B_MSG,28, 288,B_BLINK,22, 314,B_FAN,3
-	dc.w	344,B_MSG,27, 344,B_OPEN,0, 354,B_STRIKE,0, 404,B_CLOSE,0
-	dc.w	410,B_MSG,26, 410,B_BLINK,24, 436,B_LUNGE,0
-	dc.w	460,B_MSG,27, 460,B_OPEN,0, 520,B_CLOSE,0	; 0.164y: Vorstoss/Abtauchen halten das Drehbuch an, bis sie fertig sind
-	dc.w	526,B_MSG,25, 526,B_BLINK,16, 544,B_DIVE,0
-	dc.w	568,B_MSG,27, 568,B_OPEN,0, 628,B_CLOSE,0
-	dc.w	634,B_MSG,26, 634,B_BLINK,16, 660,B_FLOOR,0, 688,B_FLOOR,0
-	dc.w	718,B_MSG,27, 718,B_OPEN,0, 778,B_CLOSE,0
-	dc.w	783,B_MSG+RAGE,28, 783,B_BLINK+RAGE,22, 809,B_FAN+RAGE,3, -1	; 0.165a (soleil0815): beim Aal keine Helfer
+	dc.w	106,B_MSG,27, 106,B_OPEN,0, 158,B_CLOSE,0
+	dc.w	164,B_MSG,26, 164,B_BLINK,26, 166,B_SPARK,0, 170,B_SPARK,0, 174,B_SPARK,0, 178,B_SPARK,0, 182,B_SPARK,0, 186,B_SPARK,0, 192,B_ZAP,0
+	dc.w	214,B_MSG,27, 214,B_OPEN,0, 266,B_CLOSE,0
+	dc.w	272,B_MSG,28, 272,B_BLINK,22, 298,B_FAN,3
+	dc.w	328,B_MSG,27, 328,B_OPEN,0, 338,B_STRIKE,0, 394,B_CLOSE,0
+	dc.w	400,B_MSG,26, 400,B_BLINK,24, 426,B_LUNGE,0
+	dc.w	450,B_MSG,27, 450,B_OPEN,0, 502,B_CLOSE,0	; 0.164y: Vorstoss/Abtauchen halten das Drehbuch an, bis sie fertig sind
+	dc.w	508,B_MSG,25, 508,B_BLINK,16, 526,B_DIVE,0
+	dc.w	550,B_MSG,27, 550,B_OPEN,0, 602,B_CLOSE,0
+	dc.w	608,B_MSG,26, 608,B_BLINK,16, 634,B_FLOOR,0, 662,B_FLOOR,0
+	dc.w	692,B_MSG,27, 692,B_OPEN,0, 744,B_CLOSE,0
+	dc.w	749,B_MSG+RAGE,28, 749,B_BLINK+RAGE,22, 775,B_FAN+RAGE,3, -1	; 0.165a (soleil0815): beim Aal keine Helfer
 bscript3:
 ; SCHMELZKOLOSS (0.164x, soleil0815: "Podeste muessen einen Sinn haben" - Variante A, 650 Bilder):
 ;  1. Schmelze rollt zweimal am Boden -> aufs Podest springen oder drueber (JUMP ON!)
@@ -11613,14 +11649,14 @@ bscript3:
 ;  Nach jedem Angriff 3 s offen; laufen nur in den Ruhepausen danach (B_WALK). Unter 60 % am Rundenende noch
 ;  einmal die Schmelze (eigene Ansage).
 	dc.w	1,B_MSG,97, 1,B_BLINK,22, 27,B_FLOOR,0, 55,B_FLOOR,0
-	dc.w	85,B_MSG,27, 85,B_OPEN,0, 160,B_CLOSE,0, 162,B_WALK,90
-	dc.w	210,B_MSG,96, 210,B_BLINK,20, 210,B_DUST,50, 235,B_QUAKE,0
-	dc.w	275,B_MSG,27, 275,B_OPEN,0, 350,B_CLOSE,0, 352,B_WALK,90
-	dc.w	400,B_MSG,25, 400,B_BLINK,20, 400,B_MARK,0, 400,B_WARN,-16, 400,B_WARN,0, 400,B_WARN,16
-	dc.w	430,B_ERUPT,-16, 430,B_ERUPT,0, 430,B_ERUPT,16
-	dc.w	470,B_MSG,27, 470,B_OPEN,0, 480,B_STRIKE,0, 545,B_CLOSE,0, 547,B_WALK,90
-	dc.w	595,B_MSG+RAGE,97, 595,B_BLINK+RAGE,22, 621,B_FLOOR+RAGE,0
-	dc.w	650,B_MSG,33, 650,B_BLINK,16, 670,B_DRONE,2, 676,B_WAIT,0, -1	; 0.165a (soleil0815): Funkendrohnen statt Hammerwaechter
+	dc.w	85,B_MSG,27, 85,B_OPEN,0, 141,B_CLOSE,0, 143,B_WALK,40
+	dc.w	171,B_MSG,96, 171,B_BLINK,20, 171,B_DUST,50, 196,B_QUAKE,0
+	dc.w	236,B_MSG,27, 236,B_OPEN,0, 292,B_CLOSE,0, 294,B_WALK,40
+	dc.w	322,B_MSG,25, 322,B_BLINK,20, 322,B_MARK,0, 322,B_WARN,-16, 322,B_WARN,0, 322,B_WARN,16
+	dc.w	352,B_ERUPT,-16, 352,B_ERUPT,0, 352,B_ERUPT,16
+	dc.w	392,B_MSG,27, 392,B_OPEN,0, 402,B_STRIKE,0, 458,B_CLOSE,0, 460,B_WALK,40
+	dc.w	488,B_MSG+RAGE,97, 488,B_BLINK+RAGE,22, 514,B_FLOOR+RAGE,0
+	dc.w	543,B_MSG,33, 543,B_BLINK,16, 563,B_DRONE,2, 569,B_WAIT,0, -1	; 0.165a (soleil0815): Funkendrohnen statt Hammerwaechter
 
 ;-----------------------------------------------------------------------------
 update_fires:				; 0.127 (soleil0815: "der Schuss der Zwischenbosse ist nur halb zu sehen"): ueber dem
@@ -11780,6 +11816,9 @@ update_fires:				; 0.127 (soleil0815: "der Schuss der Zwischenbosse ist nur halb
 .drn:	move.w	8(a2),d0		; Grafik nach Schussform, Bild, Flugrichtung
 	subq.w	#1,d0
 	and.w	#7,d0
+	btst	#3,9(a2)		; 1.0.1 (soleil0815: "die Flieger beim zweiten Boss schiessen andere Geschosse als im
+	bne.s	.nov			; Spiel"): Funken/Glut im Bogen (+8) kommen nur von Gegnern, nie vom Boss - immer die
+					; gewohnte Grafik (die Funken der Drohnen sahen beim Koloss aus wie seine Bodenflammen)
 	lea	ovrbuf0,a0		; 0.140: eigene Geschosse des Bosses / Zwischenbosses fuer diese Schussart?
 	cmp.w	ovrt0,d0
 	beq.s	.ovr
@@ -12406,25 +12445,26 @@ difftab:
 					; werden"): Normal und Schwer beide 3 Leben (vorher Schwer 2)
 	dc.w	44,32			; 0.97/0.101/0.129/0.130: Normal und Schwer schiessen oefter (0.129: 52/40)
 	dc.w	56,42			; 0.130 (0.129: 68/52)
-	dc.w	250,340			; 0.130 (soleil0815: "schwerer geworden ist es nicht"): Normal und Schwer halten noch mehr
+	dc.w	167,227			; 1.0.1 (soleil0815: "Bosskaempfe zu langatmig - wie bei Turrican kuerzer"): zwei Drittel
+					; (0.130: 250/340, soleil0815: "schwerer geworden ist es nicht"): Normal und Schwer halten noch mehr
 					; aus (0.129: 190/260, 0.98: 110/150/200)
 ; Boss je Levelart: 3 Bilder (Daten, Maske), Breite in Worten, Hoehe, Maul x/y, Zweitwaffe x/y
 	include	"build/bossdefs.i"
 ; Ablauflaenge und Drehbuch je Boss
 bscripts:
-	dc.w	560			; 0.164z: mit Helfern (Schwarm)
+	dc.w	513			; 0.164z: mit Helfern (Schwarm)
 	dc.l	bscript1
-	dc.w	590			; 0.164x Leviathan
+	dc.w	554			; 0.164x Leviathan
 	dc.l	bscript2
-	dc.w	710			; 0.165a Koloss mit Funkendrohnen
+	dc.w	603			; 0.165a Koloss mit Funkendrohnen
 	dc.l	bscript3
-	dc.w	840			; 0.165a Aal ohne Helfer
+	dc.w	806			; 0.165a Aal ohne Helfer
 	dc.l	bscript4
-	dc.w	400			; 0.164x Erzfresser
+	dc.w	398			; 0.164x Erzfresser
 	dc.l	bscript5
-	dc.w	800			; 0.164x Nexus Heart (Phase 2: 975 mit Rundflug)
+	dc.w	708			; 0.164x Nexus Heart (Phase 2: 975 mit Rundflug)
 	dc.l	bscript6
-	dc.w	760			; 0.164x Riesenroboter
+	dc.w	730			; 0.164x Riesenroboter (1.0.1: kuerzer)
 	dc.l	bscript7
 ; Gegnerschuesse: je Form 4 Eintraege (Bild 0 rechts, Bild 0 links, Bild 1 rechts, Bild 1 links)
 firegfx:
@@ -12581,6 +12621,10 @@ gurudone:	ds.w	1		; 0.135: Guru-Tafel des Endbosses schon gezeigt
 bhpmax:		ds.w	1
 barlast:	ds.w	1		; 0.141: zuletzt gezeigte Energie (bar_watch)
 bwincap:	ds.w	1		; 0.106: Treffer je offenem Fenster
+	ifd	WINLOG
+wlopen:	ds.w	1
+wlt:	ds.w	1
+	endif
 bwinhit:	ds.w	1
 armph:		ds.w	1		; 0.106: Fangarm-Schlag laeuft (Bild 1..56)
 btimer:		ds.w	1
