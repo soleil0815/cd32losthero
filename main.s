@@ -158,6 +158,9 @@ start:
 	move.w	#$7fff,INTREQ(a6)
 	bsr	waitvbl
 	move.w	#$7fff,DMACON(a6)
+	move.w	#$0020,$1dc(a6)		; 1.0 (Reddit: "Kamera wackelt beim Laufen" - NTSC-Geraet/Emulator mit 60 Hz):
+					; BEAMCON0 = PAL. Das Spiel ist fuer 50 Hz und 256 Zeilen gebaut - auch ein
+					; NTSC-CD32/-A1200 zeigt es so in PAL (Bildschirm muss 50 Hz koennen)
 
 	bsr	mus_init
 	ifd	PERF
@@ -696,6 +699,12 @@ quit:
 	move.w	#$7fff,DMACON(a6)
 	move.l	oldcop,COP1LC(a6)
 	move.w	d0,COPJMP1(a6)
+	moveq	#0,d0			; 1.0: BEAMCON0 wie vom System (NTSC-Rechner zurueck auf 60 Hz)
+	move.l	gfxbase,a0
+	btst	#2,207(a0)		; gb_DisplayFlags: PAL?
+	beq.s	.ntq
+	moveq	#$20,d0
+.ntq:	move.w	d0,$1dc(a6)
 	move.w	olddma,d0
 	or.w	#$8000,d0
 	move.w	d0,DMACON(a6)

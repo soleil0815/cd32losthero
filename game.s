@@ -23,7 +23,8 @@ BOBFIX		equ	16		; 0.132: feste Kosten je Objekt (in Flaecheneinheiten Worte x Ze
 	ifnd	BOBBUDLO
 BOBBUDLO	equ	1100		; 0.131 (soleil0815: "Flackern als Notbremse"): nach einem verlorenen Bild eine Sekunde lang
 	endif
-SAVESIZE equ	30000		; 0.109 (Speicher): Budget 1,5 x 1600 Wortzeilen = 19200 Bytes + Platz fuer Boss-Bruchstuecke; ein Bob, der nicht mehr passt, wird ausgelassen (Pruefung in bob_draw_n)
+SAVESIZE equ	29984		; 1.0: 16 Bytes weniger fuer die PAL-Umschaltung (Speichergrenze CD32)
+; vorher 30000		; 0.109 (Speicher): Budget 1,5 x 1600 Wortzeilen = 19200 Bytes + Platz fuer Boss-Bruchstuecke; ein Bob, der nicht mehr passt, wird ausgelassen (Pruefung in bob_draw_n)
 NENEMY	equ	230
 ESIZE	equ	26		; 0.92: +E_ARMOR
 NEXPL	equ	36			; 0.73: Superwaffe mit acht Feuerspuren braucht mehr Plaetze

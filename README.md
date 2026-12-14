@@ -53,6 +53,10 @@ The soundtrack (MP3 with cover art) will follow on the release page.
 
 - **Amiga CD32**, or an **Amiga 1200 with CD-ROM drive** (68020 or better, 2 MB Chip RAM).
 - Or an emulator such as FS-UAE or WinUAE in CD32 mode. You need your own Kickstart ROMs.
+- **PAL (50 Hz).** The game is made for PAL. Set your emulator to PAL and, if you can,
+  let it sync to a 50 Hz display; on a 60 Hz screen without that, scrolling can judder.
+  An NTSC Amiga 1200 is switched to PAL by the game, so its display must show 50 Hz.
+  An NTSC CD32 is not supported (not enough Chip RAM).
 - **The music plays from the CD.** Without a CD you only get sound effects and ambient sounds.
 - A1200 with CD-ROM drive: the CD audio comes out of the drive itself (front headphone
   socket or rear audio output), not out of the Amiga. Connect it to your speakers or
