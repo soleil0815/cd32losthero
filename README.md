@@ -33,6 +33,22 @@ purpose: The Lost Hero is not a clone but a game of its own, a love letter to a
 great era. Every game borrows ideas from the ones before it. That is how new
 games are made.
 
+## How it was made
+
+To be completely open about it: I can't code. I made this game with AI, simply
+because I felt like it and wanted to see what would come out of it. And I had a
+lot of fun along the way, even on the days when something broke again.
+
+The ideas, the game design, the testing and well over a hundred play-throughs are
+mine. The code was written by Claude (Anthropic). The artwork and the music were
+made with Google Gemini, from prompts we wrote for every single sprite, tile and
+track. No ready-made asset packs were used. The outtakes after the credits show how
+rough it all looked at the start.
+
+It is not a perfect game, and it never claims to be. It is a proof of concept, made
+for fun, and a reason to switch your Amiga on again. Download it, burn it, play it
+through. It's free. Have fun!
+
 ## The story
 
 One night NEXUS awakes, and with it THE CONTROLLER. It fuses steel and flesh into
