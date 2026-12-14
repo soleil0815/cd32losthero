@@ -2,6 +2,8 @@
 
 *An action game for the Amiga CD32 and the Amiga 1200 with CD-ROM drive.*
 
+**[⬇ Download the game (CD32, about 680 MB)](https://github.com/soleil0815/cd32losthero/releases/latest/download/TheLostHero-1.0-CD32.zip)** · [all downloads](#downloads)
+
 <p align="center"><img src="docs/box/TheLostHero-Box-front.png" width="420" alt="The Lost Hero box art"></p>
 
 <p align="center">
@@ -40,14 +42,15 @@ an army of machines, and the colony falls before the sun rises. One hero is left
 
 | File | What it is |
 | --- | --- |
-| `TheLostHero-1.0-CD32.zip` | **The full game**: CD image (ISO, CUE and audio tracks) to burn or to use in an emulator, with a short burning guide (`BURNING.txt`). |
-| `TheLostHero-1.0-HD.zip` | Ready-installed hard disk version for the A1200: copy the folder to your hard disk and double-click the icon. **No music**, only sound effects and ambient sounds. |
+| [TheLostHero-1.0-CD32.zip](https://github.com/soleil0815/cd32losthero/releases/latest/download/TheLostHero-1.0-CD32.zip) | **The full game** (about 680 MB): CD image (ISO, CUE and audio tracks) to burn or to use in an emulator, with a short burning guide (`BURNING.txt`). |
+| [TheLostHero-1.0-HD.zip](https://github.com/soleil0815/cd32losthero/releases/latest/download/TheLostHero-1.0-HD.zip) | Ready-installed hard disk version for the A1200: copy the folder to your hard disk and double-click the icon. **No music**, only sound effects and ambient sounds. |
+| [TheLostHero-1.0-Soundtrack.zip](https://github.com/soleil0815/cd32losthero/releases/latest/download/TheLostHero-1.0-Soundtrack.zip) | The original soundtrack: 26 tracks as MP3 with cover art. |
+
+Click a file name to download it. All files are also on the [release page](https://github.com/soleil0815/cd32losthero/releases/latest).
 
 **Box art:** [front](docs/box/TheLostHero-Box-front.png), [back](docs/box/TheLostHero-Box-back.png), [complete box, flat](docs/box/TheLostHero-Box-flat.png) – print it and build your own box.
 
 **Game manual:** [docs/TheLostHero-Manual.pdf](docs/TheLostHero-Manual.pdf) (English, 11 pages).
-
-The soundtrack (MP3 with cover art) will follow on the release page.
 
 ## Requirements
 
