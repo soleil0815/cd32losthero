@@ -4,6 +4,8 @@
 
 **[⬇ Download the game (CD32, about 680 MB)](https://github.com/soleil0815/cd32losthero/releases/latest/download/TheLostHero-1.0-CD32.zip)** · [all downloads](#downloads)
 
+[![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/soleil0815)
+
 <p align="center"><img src="docs/box/TheLostHero-Box-front.png" width="420" alt="The Lost Hero box art"></p>
 
 <p align="center">
@@ -48,6 +50,9 @@ rough it all looked at the start.
 It is not a perfect game, and it never claims to be. It is a proof of concept, made
 for fun, and a reason to switch your Amiga on again. Download it, burn it, play it
 through. It's free. Have fun!
+
+If you enjoyed it and feel like it, you can [buy me a coffee](https://buymeacoffee.com/soleil0815).
+The game stays free either way.
 
 ## The story
 
