@@ -1,0 +1,5 @@
+# GitHub language statistics: the game itself is 68k assembler;
+# the Python and shell files are build tools (level, graphics and sound generators).
+*.s   linguist-language=m68k
+*.py  linguist-detectable=false
+*.sh  linguist-detectable=false
